@@ -44,25 +44,13 @@ function constructReport(viewId, startDate, endDate) {
   const dateRange = AnalyticsReporting.newDateRange();
   dateRange.startDate = startDate;
   dateRange.endDate = endDate;
+  report.dateRanges.push(dateRange);
   let ob = AnalyticsReporting.newOrderBy();
   ob.fieldName = 'ga:eventCategory';
   ob.orderType = 'VALUE';
   ob.sortOrder = 'DESCENDING';
   report.orderBys.push(ob);
   return report;
-}
-
-/**
- * Requests the event data.
- * @param {!Object} report
- * @return {!Array<!Array>} The event data as a two
- * dimensional array.
- */
-function getData(report) {
-  let request = AnalyticsReporting.newGetReportsRequest();
-  request.reportRequests = [];
-  request.reportRequests.push(report);
-  return AnalyticsReporting.Reports.batchGet(request).reports[0].data.rows;
 }
 
 /**
