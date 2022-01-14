@@ -27,8 +27,7 @@ function listSelectedGA4CustomMetrics(properties) {
   properties.forEach(property => {
     const propertyName = 'properties/' + property[3];
     const cms = listGA4Entities(
-      propertyName + ga4RequestSuffix.customMetrics
-    ).customMetrics;
+      'customMetrics', propertyName).customMetrics;
     if (cms != undefined) {
       for (let i = 0; i < cms.length; i++) {
         finalizedCms.push([
