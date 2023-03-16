@@ -29,21 +29,20 @@ function listGA4SA360Links(properties) {
     const links = listGA4Entities(
       'searchAds360Links', propertyName).searchAds360Links;
     if (links != undefined) {
-      sheetValuesArray = links.reduce((arr, resource) => {
-        arr.push([
+      links.forEach(link => {
+        sheetValuesArray.push([
           property[0],
           property[1],
           property[2],
           property[3],
-          resource.advertiserId,
-          resource.name,
-          resource.advertiserDisplayName,
-          resource.campaignDataSharingEnabled,
-          resource.costDataSharingEnabled,
-          resource.siteStatsSharingEnabled
+          link.advertiserId,
+          link.name,
+          link.advertiserDisplayName,
+          link.campaignDataSharingEnabled,
+          link.costDataSharingEnabled,
+          link.siteStatsSharingEnabled
         ]);
-        return arr;
-      }, []);
+      });
     }
   });
   return sheetValuesArray;
